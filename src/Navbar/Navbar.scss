@@ -2,42 +2,88 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 10%;
-  background: #1a1a2e;
-  color: white;
+  padding: 0 10%;
+  height: 68px;
+  background: rgba(13, 13, 26, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 216, 255, 0.06);
   position: sticky;
   top: 0;
   z-index: 1000;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &.scrolled {
+    background: rgba(13, 13, 26, 0.92);
+    border-bottom-color: rgba(0, 216, 255, 0.14);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
 
   .logo {
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #00d8ff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    transition: opacity 0.2s;
+
+    span {
+      background: linear-gradient(90deg, #00d8ff, #a020f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    &:hover { opacity: 0.85; }
   }
 
   nav {
     display: flex;
-    gap: 25px;
+    gap: 28px;
 
     a {
-      color: white;
+      color: #94a3b8;
       text-decoration: none;
+      font-size: 0.88rem;
       font-weight: 500;
       position: relative;
+      padding-bottom: 4px;
+      transition: color 0.25s;
 
       &::after {
         content: "";
         position: absolute;
-        bottom: -5px;
+        bottom: 0;
         left: 0;
         width: 0;
         height: 2px;
-        background: #00d8ff;
-        transition: width 0.3s;
+        background: linear-gradient(90deg, #00d8ff, #a020f0);
+        border-radius: 2px;
+        transition: width 0.3s ease;
       }
 
+      &:hover,
+      &.active {
+        color: #fff;
+      }
+
+      &.active::after,
       &:hover::after {
         width: 100%;
+      }
+
+      /* active dot indicator */
+      &.active::before {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #00d8ff;
+        box-shadow: 0 0 6px #00d8ff;
       }
     }
   }

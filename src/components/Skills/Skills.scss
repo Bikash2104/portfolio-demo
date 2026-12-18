@@ -1,0 +1,85 @@
+.skills {
+  padding: 100px 10%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(#10b981, 0.07) 0%, transparent 55%),
+    linear-gradient(180deg, #060d14 0%, #0a0f1a 100%);
+
+  .skills-grid {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: auto;
+
+    .skill-card {
+      flex: 1;
+      min-width: 270px;
+      max-width: 360px;
+      background: rgba(255,255,255,0.03);
+      /* gradient border using CSS custom property --gcolor */
+      border: 1px solid transparent;
+      border-radius: 20px;
+      padding: 32px 24px;
+      position: relative;
+      transition: transform 0.35s, box-shadow 0.35s;
+
+      /* gradient border trick */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        padding: 1px;
+        background: linear-gradient(135deg, var(--gcolor), transparent 70%);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      }
+
+      h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--gcolor);
+        margin: 0 0 24px;
+      }
+
+      .icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+
+        .icon-block {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 6px;
+          transition: transform 0.2s;
+
+          &:hover { transform: translateY(-5px); }
+
+          p {
+            margin: 0;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #64748b;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .skills { padding: 72px 6%; }
+}

@@ -1,0 +1,122 @@
+.experience-section {
+  padding: 100px 10%;
+  background:
+    radial-gradient(ellipse at 10% 30%, rgba(#00d8ff, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 70%, rgba(#8b5cf6, 0.07) 0%, transparent 50%),
+    linear-gradient(180deg, #0a1628 0%, #0d1b2a 100%);
+
+  .timeline {
+    max-width: 780px;
+    margin: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, #00d8ff 0%, #8b5cf6 60%, transparent 100%);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 32px;
+      padding-bottom: 36px;
+      position: relative;
+
+      .timeline-dot {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #0d1b2a;
+        border: 2px solid #00d8ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00d8ff;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+        z-index: 1;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      &.edu .timeline-dot {
+        border-color: #8b5cf6;
+        color: #8b5cf6;
+      }
+
+      &:hover .timeline-dot {
+        transform: scale(1.15);
+        box-shadow: 0 0 16px rgba(#00d8ff, 0.4);
+      }
+
+      &.edu:hover .timeline-dot {
+        box-shadow: 0 0 16px rgba(#8b5cf6, 0.4);
+      }
+
+      .timeline-card {
+        flex: 1;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 16px;
+        padding: 24px 28px;
+        margin-top: 4px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+
+        &:hover {
+          border-color: rgba(#00d8ff, 0.2);
+          box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        }
+
+        .timeline-period {
+          font-size: 0.72rem;
+          font-weight: 700;
+          color: #00d8ff;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+        }
+
+        h3 {
+          font-size: 1.08rem;
+          font-weight: 700;
+          color: #e2e8f0;
+          margin: 6px 0 4px;
+        }
+
+        .timeline-company {
+          font-size: 0.88rem;
+          color: #64748b;
+          display: block;
+          margin-bottom: 12px;
+        }
+
+        ul {
+          margin: 0;
+          padding-left: 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+
+          li {
+            font-size: 0.87rem;
+            color: #94a3b8;
+            line-height: 1.55;
+          }
+        }
+      }
+    }
+
+    .timeline-item.edu .timeline-card {
+      .timeline-period { color: #8b5cf6; }
+      &:hover { border-color: rgba(#8b5cf6, 0.2); }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .experience-section { padding: 72px 6%; }
+}
